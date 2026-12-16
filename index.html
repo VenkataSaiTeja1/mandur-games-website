@@ -77,6 +77,37 @@ section{padding:80px 0}
 .head .te{color:var(--saffron);font-size:1.3rem;font-weight:700}
 .head p{color:#5b6476;max-width:600px;margin:8px auto 0}
 
+/* MARQUEE */
+.mq{background:var(--navy);padding:34px 0 46px;overflow:hidden;position:relative}
+.mq-head{text-align:center;color:#fff;margin-bottom:22px;padding:0 20px}
+.mq-head h2{font-size:clamp(1.4rem,3.5vw,2rem);font-weight:800}
+.mq-head h2 span{color:var(--gold)}
+.mq-head p{color:#b9c4d9;font-size:.92rem}
+.mq-filter{display:flex;justify-content:center;gap:8px;margin-top:14px;flex-wrap:wrap}
+.mq-filter button{border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;padding:7px 16px;border-radius:20px;font:600 .85rem Poppins,sans-serif;cursor:pointer}
+.mq-filter button.on{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+.mq-row{display:flex;width:max-content;gap:16px;padding:8px 0;animation:mqLeft 55s linear infinite}
+.mq-row.rev{animation-name:mqRight;animation-duration:60s}
+.mq:hover .mq-row,.mq.paused .mq-row{animation-play-state:paused}
+@keyframes mqLeft{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes mqRight{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+.mq-card{position:relative;width:290px;height:195px;border-radius:18px;overflow:hidden;flex-shrink:0;cursor:pointer;box-shadow:0 10px 25px rgba(0,0,0,.35);border:2px solid rgba(255,255,255,.08);transition:transform .3s,border-color .3s}
+.mq-card img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.mq-card:hover{transform:translateY(-6px) scale(1.03);border-color:var(--gold)}
+.mq-card:hover img{transform:scale(1.1)}
+.mq-card .chip{position:absolute;left:10px;top:10px;padding:5px 12px;border-radius:20px;font-size:.78rem;font-weight:700;color:#fff}
+.chip.vb{background:#1565c0}.chip.kb{background:#d84315}.chip.rg{background:#c2185b}
+.mq-card .go{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;color:#fff;font-size:.82rem;font-weight:600;background:linear-gradient(transparent,rgba(0,0,0,.75));opacity:0;transition:.3s}
+.mq-card:hover .go{opacity:1}
+.mq::before,.mq::after{content:"";position:absolute;top:0;bottom:0;width:70px;z-index:2;pointer-events:none}
+.mq::before{left:0;background:linear-gradient(90deg,var(--navy),transparent)}
+.mq::after{right:0;background:linear-gradient(-90deg,var(--navy),transparent)}
+@media(max-width:600px){.mq-card{width:210px;height:140px}.mq-card .go{opacity:1}.mq::before,.mq::after{width:30px}}
+.lb-box{background:#fff;border-radius:18px;overflow:hidden;max-width:820px;width:100%}
+.lb-box img{width:100%;max-height:70vh;object-fit:contain;background:#000;border-radius:0}
+.lb-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;flex-wrap:wrap}
+.lb-foot small{color:#8a93a6}
+
 /* GAMES */
 .games{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:26px}
 .card{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 12px 35px rgba(11,29,58,.1);transition:.25s;display:flex;flex-direction:column}
@@ -226,6 +257,21 @@ footer b{color:#fff}
   </div>
 </header>
 
+<section class="mq" id="mq">
+  <div class="mq-head">
+    <h2>Feel the <span>spirit of the games</span> 🔥</h2>
+    <p class="te" style="font-size:1.05rem">ఆట, ఉత్సాహం, ముగ్గుల అందం – అన్నీ ఒకే చోట!</p>
+    <div class="mq-filter" id="mqFilter">
+      <button class="on" data-f="all">All</button>
+      <button data-f="vb">🏐 Volleyball</button>
+      <button data-f="kb">🤼 Kabaddi</button>
+      <button data-f="rg">🎨 Muggulu</button>
+    </div>
+  </div>
+  <div class="mq-row" id="mqRow1"></div>
+  <div class="mq-row rev" id="mqRow2"></div>
+</section>
+
 <section id="gallery">
   <div class="wrap">
     <div class="head reveal">
@@ -356,11 +402,12 @@ footer b{color:#fff}
 <footer>
   <b>Mandur High School – District Level Games</b><br>
   Organised by the people of Mandur village • Made with ❤️ for our school
-  <div style="font-size:.72rem;opacity:.6;margin-top:8px">Photos: Volleyball – Thamizhpparithi Maari (<a href="https://commons.wikimedia.org/wiki/File:A_scene_of_Volleyball_play_in_Ervadi_village..JPG" target="_blank">CC BY-SA 3.0</a>), Kabaddi – Moniruj (<a href="https://commons.wikimedia.org/wiki/File:Hadu_Gudu_game.jpg" target="_blank">CC0</a>), via Wikimedia Commons</div>
+  <details style="font-size:.72rem;opacity:.7;margin-top:10px;cursor:pointer"><summary>Photo credits (Wikimedia Commons)</summary><div id="credits" style="margin-top:6px;line-height:1.7"></div></details>
 </footer>
 
 <a class="float-wa" id="floatWa" target="_blank" aria-label="WhatsApp">💬</a>
 <div class="lightbox" id="lb"><img alt=""></div>
+<div class="lightbox" id="lb2"><div class="lb-box" onclick="event.stopPropagation()"><img id="lb2img" alt=""><div class="lb-foot"><div><b id="lb2t"></b><br><small id="lb2c"></small></div><a class="btn btn-main" id="lb2go" href="#games">Register →</a></div></div></div>
 
 <script>
 /* =====================================================================
@@ -413,6 +460,29 @@ const CONFIG = {
     {src:"images/aerial.jpg", caption:"🏫 Mandur High School ground"},
     {src:"https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/A_scene_of_Volleyball_play_in_Ervadi_village..JPG/1280px-A_scene_of_Volleyball_play_in_Ervadi_village..JPG", caption:"🏐 Volleyball"},
     {src:"https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Hadu_Gudu_game.jpg/1280px-Hadu_Gudu_game.jpg", caption:"🤼 Kabaddi"}
+  ],
+
+  // Scrolling photo strip (Wikimedia Commons files: "folder/File_name.jpg")
+  gallery: [
+    {g:"vb", file:"a/ad/Play_Ground-1.jpg", lic:"CC BY-SA 3.0", by:"Mathewsamuel007"},
+    {g:"vb", file:"c/ca/Volleyball_match_being_played_during_ENC_Olympiad.jpg", lic:"GODL-India", by:"Indian Navy"},
+    {g:"vb", file:"1/16/Sadbhawna_cup_2017.jpg", lic:"CC BY-SA 4.0", by:"Monu4u1987"},
+    {g:"vb", file:"6/67/Volley_Ball_CHIREC.jpg", lic:"CC BY-SA 4.0", by:"RTNS2016"},
+    {g:"vb", file:"4/4b/Volleyball_at_rmc.JPG", lic:"CC BY-SA 3.0", by:"Hari.med19"},
+    {g:"vb", file:"c/c9/Sabhikhi_Cup_2016_Volleyball_match.jpg", lic:"GODL-India", by:"Indian Navy"},
+    {g:"kb", file:"4/41/Kabaddi..JPG", lic:"CC BY 3.0", by:"Wasielgallery"},
+    {g:"kb", file:"c/c7/Kabaddi_Game_play%282273574%29.jpg", lic:"CC BY-SA 4.0", by:"Avinashsatamraju"},
+    {g:"kb", file:"e/eb/Kabaddi_in_villages.jpg", lic:"CC BY 2.0", by:"Mikhail Esteves"},
+    {g:"kb", file:"2/22/Kabaddi_match.jpg", lic:"CC BY-SA 4.0", by:"Sumathiraju"},
+    {g:"kb", file:"8/89/A_Kabaddi_match_at_2006_Asian_Games.jpg", lic:"CC BY 2.0", by:"Doha 2006"},
+    {g:"kb", file:"c/c4/Kabaddi_on_the_beach_%2816062994543%29.jpg", lic:"CC BY 2.0", by:"Nagarjun Kandukuru"},
+    {g:"rg", file:"7/7d/Rangoli%2Ckolam%2Cchennai%2CTamil_Nadu382.jpg", lic:"CC BY 2.0", by:"Balaji.B"},
+    {g:"rg", file:"a/a6/Sankranthi_muggu_guntur_%283%29.jpg", lic:"CC BY-SA 4.0", by:"Pawer star gopi"},
+    {g:"rg", file:"3/3a/Sankranthi_muggu_guntur_%285%29.jpg", lic:"CC BY-SA 4.0", by:"Pawer star gopi"},
+    {g:"rg", file:"6/63/Sankranthi_rangula_muggu_-_guntur.jpg", lic:"CC BY-SA 4.0", by:"Pawer star gopi"},
+    {g:"rg", file:"6/66/Rangoli_indian.jpg", lic:"CC BY-SA 4.0", by:"Yamireddy"},
+    {g:"rg", file:"e/e5/Rangoli_photography.jpg", lic:"CC0", by:"Obusaranya sekar"},
+    {g:"rg", file:"8/86/A_Beautiful_Rangoli.jpg", lic:"CC0", by:"SreeramKalyan"}
   ],
 
   // Coordinators
@@ -477,6 +547,39 @@ function show(i){
 }
 document.querySelectorAll('[data-i]').forEach(el=>el.onclick=()=>show(+el.dataset.i));
 show(0);
+
+// Marquee photo strip
+const THUMB='https://thumb.wikimedia.org/wikipedia/commons/thumb/';
+const GN={vb:'🏐 Volleyball',kb:'🤼 Kabaddi',rg:'🎨 Muggula Poti'};
+const imgUrl=(f,w)=>THUMB+f+'/'+w+'px-'+f.split('/').pop();
+function card(p){return `<div class="mq-card" data-g="${p.g}" data-f="${p.file}" data-c="${p.by} · ${p.lic}"><img loading="lazy" src="${imgUrl(p.file,500)}" alt="${GN[p.g]}" onerror="this.closest('.mq-card').remove()"><span class="chip ${p.g}">${GN[p.g]}</span><div class="go">Tap to view · Register now →</div></div>`}
+function buildMq(f){
+  const list=CONFIG.gallery.filter(p=>f==='all'||p.g===f);
+  const a=[],b=[];list.forEach((p,i)=>(f==='all'?(p.g==='rg'?b:(i%2?b:a)):(i%2?b:a)).push(p));
+  if(!b.length)b.push(...a); if(!a.length)a.push(...b);
+  const fill=arr=>{let x=[...arr];while(x.length<8)x=x.concat(arr);return x};
+  const r1=fill(a), r2=fill(b);
+  document.getElementById('mqRow1').innerHTML=(r1.map(card).join('')).repeat(2);
+  document.getElementById('mqRow2').innerHTML=(r2.map(card).join('')).repeat(2);
+}
+buildMq('all');
+document.querySelectorAll('#mqFilter button').forEach(bt=>bt.onclick=()=>{
+  document.querySelectorAll('#mqFilter button').forEach(x=>x.classList.toggle('on',x===bt));buildMq(bt.dataset.f)});
+const mqEl=document.getElementById('mq'), lb2=document.getElementById('lb2');
+mqEl.addEventListener('touchstart',()=>mqEl.classList.add('paused'),{passive:true});
+mqEl.addEventListener('touchend',()=>setTimeout(()=>mqEl.classList.remove('paused'),2500));
+mqEl.addEventListener('click',e=>{const c=e.target.closest('.mq-card');if(!c)return;
+  document.getElementById('lb2img').src=imgUrl(c.dataset.f,1280);
+  document.getElementById('lb2t').textContent=GN[c.dataset.g];
+  document.getElementById('lb2c').textContent='Photo: '+c.dataset.c+' (Wikimedia Commons)';
+  const go=document.getElementById('lb2go');go.textContent=(c.dataset.g==='rg'?'Register for Muggula Poti':'Register '+GN[c.dataset.g].slice(2)+' team')+' →';
+  go.href=CONFIG.forms[{vb:'volleyball',kb:'kabaddi',rg:'rangoli'}[c.dataset.g]];go.target='_blank';
+  lb2.classList.add('on');mqEl.classList.add('paused')});
+lb2.onclick=()=>{lb2.classList.remove('on');mqEl.classList.remove('paused')};
+// Photo credits
+document.getElementById('credits').innerHTML=[...CONFIG.gallery.map(p=>({n:p.file.split('/').pop(),by:p.by,lic:p.lic})),
+  {n:'A_scene_of_Volleyball_play_in_Ervadi_village..JPG',by:'Thamizhpparithi Maari',lic:'CC BY-SA 3.0'},{n:'Hadu_Gudu_game.jpg',by:'Moniruj',lic:'CC0'}]
+  .map(c=>`<a href="https://commons.wikimedia.org/wiki/File:${c.n}" target="_blank" rel="noopener">${decodeURIComponent(c.n).replace(/_/g,' ').replace(/\.(jpe?g)$/i,'')}</a> – ${c.by} (${c.lic})`).join(' • ');
 
 // Countdown
 const target=new Date(CONFIG.lastDate+":00+05:30").getTime();

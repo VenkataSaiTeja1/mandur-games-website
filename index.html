@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mandur High School – District Level Games</title>
+<meta name="description" content="District level Volleyball, Kabaddi and Rangoli (Muggula Poti) tournaments at Mandur High School. Register now!">
+<meta property="og:title" content="Mandur District Level Games – Volleyball | Kabaddi | Muggula Poti">
+<meta property="og:description" content="Register your team now! Volleyball ₹1000 • Kabaddi ₹1000 • Rangoli ₹100">
+<meta property="og:image" content="images/aerial.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Tammudu+2:wght@500;700;800&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0b1d3a; --navy2:#13294f; --saffron:#ff7a1a; --gold:#ffc83d;
+  --green:#14a44d; --pink:#e83e8c; --cream:#fff8ef; --ink:#1c2333;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins','Baloo Tammudu 2',sans-serif;color:var(--ink);background:var(--cream);line-height:1.6}
+.te{font-family:'Baloo Tammudu 2',sans-serif}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:1150px;margin:auto;padding:0 20px}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(11,29,58,.85);backdrop-filter:blur(8px)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{color:#fff;font-weight:800;font-size:1.05rem;letter-spacing:.5px}
+.logo span{color:var(--gold)}
+.links{display:flex;gap:22px}
+.links a{color:#dfe6f3;font-size:.92rem;font-weight:600}
+.links a:hover{color:var(--gold)}
+.navbtn{background:var(--saffron);color:#fff;padding:8px 18px;border-radius:30px;font-weight:700;font-size:.9rem}
+@media(max-width:820px){.links{display:none}}
+
+/* HERO */
+.hero{min-height:100vh;position:relative;display:flex;align-items:center;color:#fff;background:var(--navy);overflow:hidden}
+.slides{position:absolute;inset:0;z-index:0}
+.slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.08);transition:opacity 1.6s ease,transform 7s linear}
+.slide.on{opacity:1;transform:scale(1)}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(11,29,58,.55) 0%,rgba(11,29,58,.72) 60%,var(--navy) 100%)}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.slide-tag{position:absolute;right:20px;bottom:24px;z-index:2;display:flex;gap:8px;align-items:center}
+.slide-tag span{background:rgba(0,0,0,.45);padding:6px 14px;border-radius:20px;font-size:.85rem;font-weight:600}
+.dots{display:flex;gap:6px}.dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.4);cursor:pointer}.dots i.on{background:var(--gold)}
+.hero-thumbs{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.hero-thumbs div{width:150px;height:95px;border-radius:14px;background-size:cover;background-position:center;border:2px solid rgba(255,255,255,.6);position:relative;overflow:hidden;cursor:pointer;transition:.2s}
+.hero-thumbs div:hover{transform:translateY(-4px);border-color:var(--gold)}
+.hero-thumbs b{position:absolute;left:0;right:0;bottom:0;padding:14px 8px 5px;font-size:.8rem;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+@media(max-width:480px){.hero-thumbs div{width:calc(33% - 8px);height:70px}.hero-thumbs b{font-size:.7rem}.slide-tag{display:none}}
+.hero .wrap{padding-top:90px;padding-bottom:60px}
+.tag{display:inline-block;background:var(--gold);color:var(--navy);font-weight:800;padding:6px 16px;border-radius:30px;font-size:.85rem;letter-spacing:1px}
+.hero h1{font-size:clamp(2.2rem,6vw,4.4rem);line-height:1.1;margin:18px 0 8px;font-weight:800}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero .te-title{font-size:clamp(1.5rem,4vw,2.5rem);color:#ffd9b8;font-weight:800}
+.hero p.sub{max-width:620px;opacity:.92;margin:14px 0 28px;font-size:1.05rem}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:40px;font-weight:700;font-size:1rem;transition:.2s}
+.btn-main{background:var(--saffron);color:#fff;box-shadow:0 8px 25px rgba(255,122,26,.45)}
+.btn-main:hover{transform:translateY(-3px)}
+.btn-ghost{border:2px solid #fff;color:#fff}
+.btn-ghost:hover{background:#fff;color:var(--navy)}
+
+.countdown{display:flex;gap:12px;margin-top:38px;flex-wrap:wrap}
+.cd{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:12px 18px;text-align:center;min-width:82px}
+.cd b{display:block;font-size:2rem;line-height:1;color:var(--gold)}
+.cd small{font-size:.75rem;letter-spacing:1px;text-transform:uppercase;opacity:.85}
+.cd-label{width:100%;font-size:.9rem;opacity:.85}
+@media(max-width:480px){.countdown{gap:8px}.cd{min-width:0;flex:1;padding:10px 6px}.cd b{font-size:1.5rem}.btns .btn{padding:12px 22px}}
+
+/* SECTIONS */
+section{padding:80px 0}
+.head{text-align:center;margin-bottom:46px}
+.head h2{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800;color:var(--navy)}
+.head .te{color:var(--saffron);font-size:1.3rem;font-weight:700}
+.head p{color:#5b6476;max-width:600px;margin:8px auto 0}
+
+/* GAMES */
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:26px}
+.card{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 12px 35px rgba(11,29,58,.1);transition:.25s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-8px);box-shadow:0 20px 45px rgba(11,29,58,.18)}
+.card .top{padding:30px 24px;color:#fff;position:relative}
+.card .icon{font-size:3.3rem;line-height:1}
+.card h3{font-size:1.6rem;margin-top:10px;font-weight:800}
+.card .te{font-size:1.25rem;opacity:.95}
+.vb .top{background:linear-gradient(135deg,rgba(21,101,192,.88),rgba(0,161,228,.6)),url('https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/A_scene_of_Volleyball_play_in_Ervadi_village..JPG/1600px-A_scene_of_Volleyball_play_in_Ervadi_village..JPG') center/cover}
+.kb .top{background:linear-gradient(135deg,rgba(216,67,21,.88),rgba(255,159,26,.55)),url('https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Hadu_Gudu_game.jpg/1600px-Hadu_Gudu_game.jpg') center/cover}
+.rg .top{background:linear-gradient(135deg,#c2185b,#9c27b0)}
+.fee{position:absolute;top:22px;right:20px;background:#fff;color:var(--navy);font-weight:800;padding:6px 14px;border-radius:20px;font-size:1.05rem}
+.fee small{font-weight:600;font-size:.7rem;display:block;text-align:center;color:#888;line-height:1}
+.card .body{padding:22px 24px 26px;flex:1;display:flex;flex-direction:column}
+.card ul{list-style:none;margin-bottom:22px;flex:1}
+.card li{padding:7px 0;border-bottom:1px dashed #e4e7ee;font-size:.93rem}
+.card li:last-child{border:none}
+.card li::before{content:"✔ ";color:var(--green);font-weight:800}
+.card .btn{justify-content:center;width:100%;color:#fff}
+.vb .btn{background:#1565c0}.kb .btn{background:#d84315}.rg .btn{background:#c2185b}
+
+/* PRIZES */
+.prizes{background:var(--navy);color:#fff}
+.prizes .head h2{color:#fff}
+.prize-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
+.prize{background:var(--navy2);border-radius:18px;padding:28px;text-align:center;border:1px solid rgba(255,255,255,.08)}
+.prize .m{font-size:3rem}
+.prize h4{font-size:1.2rem;margin:6px 0}
+.prize p{color:#b9c4d9;font-size:.92rem}
+
+/* GALLERY */
+.gallery{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:200px;gap:14px}
+.gallery figure{position:relative;border-radius:18px;overflow:hidden;cursor:pointer}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.gallery figure:hover img{transform:scale(1.07)}
+.gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 16px 12px;color:#fff;font-weight:600;font-size:.9rem;background:linear-gradient(transparent,rgba(0,0,0,.7))}
+.g1{grid-column:span 4;grid-row:span 2}.g2{grid-column:span 2;grid-row:span 2}
+.g3{grid-column:span 2}.g4{grid-column:span 2}.g5{grid-column:span 2}
+@media(max-width:760px){.gallery{grid-template-columns:1fr 1fr;grid-auto-rows:150px}
+ .g1{grid-column:span 2;grid-row:span 2}.g2,.g3,.g4,.g5{grid-column:span 1;grid-row:span 1}}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+.lightbox.on{display:flex}
+.lightbox img{max-height:90vh;border-radius:12px}
+
+/* STEPS */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;counter-reset:s}
+.step{background:#fff;border-radius:18px;padding:26px 22px;box-shadow:0 8px 25px rgba(11,29,58,.07);position:relative}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:-16px;left:22px;width:38px;height:38px;border-radius:50%;background:var(--saffron);color:#fff;font-weight:800;display:grid;place-items:center}
+.step h4{margin:10px 0 6px;color:var(--navy)}
+.step p{font-size:.9rem;color:#5b6476}
+
+/* PAYMENT */
+.pay{display:grid;grid-template-columns:1fr 1.3fr;gap:30px;align-items:center;background:#fff;border-radius:24px;padding:34px;box-shadow:0 12px 35px rgba(11,29,58,.1);margin-top:50px}
+@media(max-width:760px){.pay{grid-template-columns:1fr}}
+.qr{background:#f2f4f8;border:3px dashed #c9cfdb;border-radius:18px;aspect-ratio:1;display:grid;place-items:center;text-align:center;color:#8a93a6;font-weight:600;max-width:300px;margin:auto;width:100%}
+.qr img{border-radius:12px}
+.pay h3{color:var(--navy);font-size:1.5rem;margin-bottom:12px}
+.pay table{width:100%;border-collapse:collapse;margin:10px 0 16px}
+.pay td{padding:9px 4px;border-bottom:1px solid #eef0f4;font-size:.95rem}
+.pay td:first-child{color:#6b7385;width:42%}
+.pay td:last-child{font-weight:700}
+.note{background:#fff4e5;border-left:4px solid var(--saffron);padding:12px 16px;border-radius:8px;font-size:.9rem}
+
+/* CONTACT */
+.contacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.person{background:#fff;border-radius:20px;padding:26px;display:flex;gap:18px;align-items:center;box-shadow:0 8px 25px rgba(11,29,58,.08)}
+.avatar{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--saffron),var(--gold));display:grid;place-items:center;color:#fff;font-size:1.6rem;font-weight:800;flex-shrink:0}
+.person h4{font-size:1.25rem;color:var(--navy)}
+.person .num{color:#5b6476;font-weight:600}
+.acts{display:flex;gap:8px;margin-top:8px}
+.acts a{padding:6px 14px;border-radius:20px;font-size:.82rem;font-weight:700;color:#fff}
+.call{background:var(--navy)}.wa{background:#25d366}
+
+.cprize{display:flex;justify-content:space-between;background:#fff8e1;border-radius:12px;padding:10px 12px;margin-bottom:14px;text-align:center}
+.cprize div{flex:1}.cprize b{display:block;font-size:1.05rem;color:var(--navy)}.cprize small{font-size:.72rem;color:#7a8296}
+.prize table{width:100%;margin-top:10px;border-collapse:collapse}
+.prize td{padding:8px 4px;border-top:1px solid rgba(255,255,255,.1);font-size:.95rem}
+.prize td:last-child{text-align:right;font-weight:800;color:var(--gold)}
+.dates{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:46px}
+.date{background:#fff;border-radius:18px;padding:22px;display:flex;gap:16px;align-items:center;box-shadow:0 8px 25px rgba(11,29,58,.08)}
+.date .cal{background:var(--saffron);color:#fff;border-radius:12px;text-align:center;padding:8px 12px;min-width:66px;line-height:1.1}
+.date .cal b{font-size:1.6rem;display:block}.date .cal small{font-size:.75rem;font-weight:700}
+.date h4{color:var(--navy)}.date p{font-size:.88rem;color:#5b6476}
+.sched-wait{text-align:center;background:var(--navy2);border:2px dashed rgba(255,200,61,.5);border-radius:22px;padding:40px 20px;max-width:700px;margin:auto}
+.sched-wait .big{font-size:3rem}.sched-wait h3{font-size:1.5rem;margin:8px 0;color:var(--gold)}
+.sched-wait p{color:#b9c4d9}
+.sched-game{margin-bottom:28px}.sched-game h3{color:var(--gold);margin-bottom:10px}
+.sched-table{width:100%;border-collapse:collapse;background:var(--navy2);border-radius:14px;overflow:hidden}
+.sched-table th,.sched-table td{padding:12px 14px;text-align:left;font-size:.93rem}
+.sched-table th{background:rgba(255,255,255,.08);color:var(--gold)}
+.sched-table tr+tr td{border-top:1px solid rgba(255,255,255,.07)}
+.btn.closed{background:#9aa3b5!important;pointer-events:none}
+
+/* MAP */
+.map{border-radius:22px;overflow:hidden;box-shadow:0 12px 35px rgba(11,29,58,.12);height:420px}
+.map iframe{width:100%;height:100%;border:0}
+
+/* CTA + FOOTER */
+.cta{background:linear-gradient(135deg,var(--saffron),#ff4e50);color:#fff;text-align:center;padding:70px 20px}
+.cta h2{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800}
+.cta .btn{background:#fff;color:var(--saffron);margin-top:22px}
+footer{background:var(--navy);color:#b9c4d9;text-align:center;padding:30px 20px;font-size:.88rem}
+footer b{color:#fff}
+
+.float-wa{position:fixed;right:18px;bottom:18px;z-index:60;background:#25d366;color:#fff;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:1.7rem;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.reveal{opacity:0;transform:translateY(30px);transition:.7s}
+.reveal.show{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<!-- ============ EDIT THESE DETAILS (see the script at the bottom) ============ -->
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo">🏆 MANDUR <span>GAMES</span></a>
+    <div class="links">
+      <a href="#gallery">Our School</a><a href="#games">Tournaments</a><a href="#prizes">Prizes</a>
+      <a href="#register">Register</a><a href="#schedule">Schedule</a>
+      <a href="#contact">Contact</a><a href="#venue">Venue</a>
+    </div>
+    <a href="#register" class="navbtn">Register</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="slides" id="slides"></div>
+  <div class="slide-tag"><span id="slideCap"></span><div class="dots" id="dots"></div></div>
+  <div class="wrap">
+    <span class="tag">DISTRICT LEVEL TOURNAMENT</span>
+    <h1>Mandur High School<br><em>District Level Games</em></h1>
+    <div class="te te-title">జిల్లా స్థాయి క్రీడా పోటీలు</div>
+    <p class="sub">💰 Cash prizes worth <b style="color:#ffc83d">₹1,30,000</b> • Last date: <b style="color:#ffc83d">10 Jan 2027</b><br>Volleyball 🏐 • Kabaddi 🤼 • Muggula Poti (Rangoli) 🎨<br>
+      Organised by the people of Mandur village. All teams from the district are welcome!</p>
+    <div class="btns">
+      <a href="#register" class="btn btn-main">📝 Register Now</a>
+      <a href="#games" class="btn btn-ghost">View Tournaments</a>
+    </div>
+    <div class="hero-thumbs" id="heroThumbs"></div>
+    <div class="countdown" id="countdown">
+      <div class="cd-label" id="cdLabel">⏳ Registrations close in</div>
+      <div class="cd"><b id="d">--</b><small>Days</small></div>
+      <div class="cd"><b id="h">--</b><small>Hours</small></div>
+      <div class="cd"><b id="m">--</b><small>Mins</small></div>
+      <div class="cd"><b id="s">--</b><small>Secs</small></div>
+    </div>
+  </div>
+</header>
+
+<section id="gallery">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="te">మా పాఠశాల</div>
+      <h2>Our School &amp; Ground</h2>
+      <p>A big open ground with volleyball and kabaddi courts, surrounded by green fields.</p>
+    </div>
+    <div class="gallery reveal">
+      <figure class="g1"><img src="images/aerial.jpg" alt="Aerial view of Mandur High School" loading="lazy"><figcaption>Aerial view of the school &amp; courts</figcaption></figure>
+      <figure class="g2"><img src="images/school.jpg" alt="School building" loading="lazy"><figcaption>Mandur High School</figcaption></figure>
+      <figure class="g3"><img src="images/ground.jpg" alt="Playground" loading="lazy"><figcaption>Our playground</figcaption></figure>
+      <figure class="g4"><img src="images/night-mandir.jpg" alt="Saraswati Mandiram at night" loading="lazy"><figcaption>Saraswati Mandiram</figcaption></figure>
+      <figure class="g5"><img src="images/night-building.jpg" alt="School building at night" loading="lazy"><figcaption>School campus at night</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="games" style="background:#fff">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="te">పోటీలు</div>
+      <h2>Our 3 Tournaments</h2>
+      <p>Choose your game, pay the entry fee and register your team through the form.</p>
+    </div>
+    <div class="games">
+      <div class="card vb reveal">
+        <div class="top"><div class="fee">₹1000<small>per team</small></div>
+          <div class="icon">🏐</div><h3>Volleyball</h3><div class="te">వాలీబాల్</div></div>
+        <div class="body">
+          <div class="cprize" id="vbPrize"></div><ul id="vbRules"></ul>
+          <a class="btn" data-form="volleyball" target="_blank">Register Volleyball Team →</a>
+        </div>
+      </div>
+      <div class="card kb reveal">
+        <div class="top"><div class="fee">₹1000<small>per team</small></div>
+          <div class="icon">🤼</div><h3>Kabaddi</h3><div class="te">కబడ్డీ</div></div>
+        <div class="body">
+          <div class="cprize" id="kbPrize"></div><ul id="kbRules"></ul>
+          <a class="btn" data-form="kabaddi" target="_blank">Register Kabaddi Team →</a>
+        </div>
+      </div>
+      <div class="card rg reveal">
+        <div class="top"><div class="fee">₹100<small>per entry</small></div>
+          <div class="icon">🎨</div><h3>Rangoli</h3><div class="te">ముగ్గుల పోటీ</div></div>
+        <div class="body">
+          <div class="cprize" id="rgPrize"></div><ul id="rgRules"></ul>
+          <a class="btn" data-form="rangoli" target="_blank">Register for Muggula Poti →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="prizes" id="prizes">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="te">బహుమతులు</div>
+      <h2>Cash Prizes worth ₹1,30,000</h2>
+      <p style="color:#b9c4d9">Winners in every tournament will be honoured on the final day.</p>
+    </div>
+    <div class="prize-grid" id="prizeGrid"></div>
+  </div>
+</section>
+
+
+
+<section id="register" style="background:#fff3e6">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="te">నమోదు ఎలా చేయాలి?</div>
+      <h2>How to Register</h2>
+    </div>
+    <div class="steps reveal">
+      <div class="step"><h4>Pick your game</h4><p>Open the form and select Volleyball, Kabaddi or Muggula Poti.</p></div>
+      <div class="step"><h4>Fill your details</h4><p>Enter your team name, village, captain and player details.</p></div>
+      <div class="step"><h4>Pay the entry fee</h4><p>Scan the QR code in the form or pay to UPI ID <b>8790570130narakoduru@ybl</b> (VEERABABU REDDY).</p></div>
+      <div class="step"><h4>Transaction ID + screenshot</h4><p>Enter the UPI transaction ID and upload the payment screenshot (sign in with any Gmail account to upload).</p></div>
+    </div>
+
+    <div class="dates reveal" id="datesBox"></div>
+    <div class="btns reveal" style="justify-content:center;margin-top:30px">
+      <a class="btn btn-main" data-form="volleyball" target="_blank" style="background:#1565c0">🏐 Volleyball Form</a>
+      <a class="btn btn-main" data-form="kabaddi" target="_blank" style="background:#d84315">🤼 Kabaddi Form</a>
+      <a class="btn btn-main" data-form="rangoli" target="_blank" style="background:#c2185b">🎨 Rangoli Form</a>
+    </div>
+  </div>
+</section>
+
+<section id="schedule" style="background:var(--navy);color:#fff">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="te">షెడ్యూల్</div>
+      <h2 style="color:#fff">Match Schedule</h2>
+    </div>
+    <div id="scheduleBox" class="reveal"></div>
+    <div style="text-align:center;margin-top:26px" class="reveal"><a class="btn" id="waGroup" target="_blank" style="background:#25d366;color:#fff">💬 Join our WhatsApp Group</a></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="te">సందేహాల కోసం సంప్రదించండి</div>
+      <h2>Contact Coordinators</h2>
+      <p>For any queries about registration, payments or donations, call or WhatsApp us.</p>
+    </div>
+    <div class="contacts" id="contactGrid"></div>
+  </div>
+</section>
+
+<section id="venue" style="padding-top:20px">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="te">వేదిక</div>
+      <h2>Venue – Mandur High School</h2>
+    </div>
+    <div class="map reveal"><iframe id="mapFrame" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mandur High School map"></iframe></div>
+    <div style="text-align:center;margin-top:20px"><a class="btn btn-main" id="dirBtn" target="_blank">📍 Get Directions</a></div>
+  </div>
+</section>
+
+<div class="cta">
+  <h2>Come, play &amp; win for your village! 🏆</h2>
+  <p class="te" style="font-size:1.3rem">మీ గ్రామం తరపున ఆడండి – గెలవండి!</p>
+  <a href="#register" class="btn">Register Your Team</a>
+</div>
+
+<footer>
+  <b>Mandur High School – District Level Games</b><br>
+  Organised by the people of Mandur village • Made with ❤️ for our school
+  <div style="font-size:.72rem;opacity:.6;margin-top:8px">Photos: Volleyball – Thamizhpparithi Maari (<a href="https://commons.wikimedia.org/wiki/File:A_scene_of_Volleyball_play_in_Ervadi_village..JPG" target="_blank">CC BY-SA 3.0</a>), Kabaddi – Moniruj (<a href="https://commons.wikimedia.org/wiki/File:Hadu_Gudu_game.jpg" target="_blank">CC0</a>), via Wikimedia Commons</div>
+</footer>
+
+<a class="float-wa" id="floatWa" target="_blank" aria-label="WhatsApp">💬</a>
+<div class="lightbox" id="lb"><img alt=""></div>
+
+<script>
+/* =====================================================================
+   ✏️  EDIT ONLY THIS SECTION – everything on the page updates from here
+   ===================================================================== */
+const CONFIG = {
+  // Last date & time to apply (YYYY-MM-DDTHH:MM, India time). Form buttons turn off after this.
+  lastDate: "2027-01-10T23:59",
+
+  // Registration Google Form (one form for all 3 games)
+  forms: {
+    volleyball: "https://forms.gle/udLx2Ak1kTd91H7V7",
+    kabaddi:    "https://forms.gle/udLx2Ak1kTd91H7V7",
+    rangoli:    "https://forms.gle/udLx2Ak1kTd91H7V7"
+  },
+
+  // Rules shown on each card (add/remove lines freely)
+  rules: {
+    volleyball: ["Entry fee: ₹1000 per team", "Last date to apply: 10 Jan 2027", "Schedule released: 12 Jan 2027"],
+    kabaddi:    ["Entry fee: ₹1000 per team", "Last date to apply: 10 Jan 2027", "Schedule released: 12 Jan 2027"],
+    rangoli:    ["Entry fee: ₹100 per entry", "Last date to apply: 10 Jan 2027", "Schedule released: 12 Jan 2027"]
+  },
+
+  // Cash prizes: [1st, 2nd, 3rd]
+  prizes: {
+    volleyball: ["₹30,000", "₹20,000", "₹10,000"],
+    kabaddi:    ["₹30,000", "₹20,000", "₹10,000"],
+    rangoli:    ["₹5,000",  "₹3,000",  "₹2,000"]
+  },
+
+  // Important dates
+  dates: [
+    {day:"10", mon:"JAN 2027", title:"Last date to apply", text:"Registrations close for all 3 games"},
+    {day:"12", mon:"JAN 2027", title:"Schedules released", text:"On this website & in our WhatsApp group"}
+  ],
+
+  // WhatsApp group invite link
+  whatsappGroup: "https://chat.whatsapp.com/K9aUEPjeo8RE9GZd4XWomq?s=sh&p=a&iam=2",
+
+  // MATCH SCHEDULE – leave empty [] until 12 Jan. Then fill like the example:
+  // schedule: [
+  //   {game:"🏐 Volleyball", matches:[ ["13 Jan, 9:00 AM","Mandur vs Kothapalli","Court 1"], ... ]},
+  //   {game:"🤼 Kabaddi",    matches:[ ["13 Jan, 10:00 AM","Team A vs Team B","Kabaddi court"] ]},
+  //   {game:"🎨 Rangoli",    matches:[ ["14 Jan, 7:00 AM","All participants","School ground"] ]}
+  // ],
+  schedule: [],
+
+  // Banner slideshow photos (replace with your own photos any time)
+  heroImages: [
+    {src:"images/aerial.jpg", caption:"🏫 Mandur High School ground"},
+    {src:"https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/A_scene_of_Volleyball_play_in_Ervadi_village..JPG/1600px-A_scene_of_Volleyball_play_in_Ervadi_village..JPG", caption:"🏐 Volleyball"},
+    {src:"https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Hadu_Gudu_game.jpg/1600px-Hadu_Gudu_game.jpg", caption:"🤼 Kabaddi"}
+  ],
+
+  // Coordinators
+  coordinators: [
+    {name:"వీరబాబు రెడ్డి", en:"Veerababu Reddy", phone:"8790570130"},
+    {name:"వినోద్ గోగిశెట్టి", en:"Vinod Gogisetti", phone:"9502940837"}
+  ],
+
+  // Google Maps search text (or paste the exact "place" name from Google Maps)
+  mapQuery: "Mandur High School"
+};
+/* ===================== END OF EDITABLE SECTION ===================== */
+
+// Forms
+document.querySelectorAll('[data-form]').forEach(a => a.href = CONFIG.forms[a.dataset.form]);
+// Rules
+const fill=(id,arr)=>document.getElementById(id).innerHTML=arr.map(r=>`<li>${r}</li>`).join('');
+fill('vbRules',CONFIG.rules.volleyball); fill('kbRules',CONFIG.rules.kabaddi); fill('rgRules',CONFIG.rules.rangoli);
+// Prizes
+const P=CONFIG.prizes, games=[["volleyball","🏐 Volleyball","vbPrize"],["kabaddi","🤼 Kabaddi","kbPrize"],["rangoli","🎨 Muggula Poti","rgPrize"]];
+games.forEach(([k,,id])=>document.getElementById(id).innerHTML=
+  ["🥇 1st","🥈 2nd","🥉 3rd"].map((t,i)=>`<div><b>${P[k][i]}</b><small>${t}</small></div>`).join(''));
+document.getElementById('prizeGrid').innerHTML=games.map(([k,n])=>`<div class="prize reveal"><h4>${n}</h4><table>
+  <tr><td>🥇 First Prize</td><td>${P[k][0]}</td></tr><tr><td>🥈 Second Prize</td><td>${P[k][1]}</td></tr>
+  <tr><td>🥉 Third Prize</td><td>${P[k][2]}</td></tr></table></div>`).join('');
+// Dates
+document.getElementById('datesBox').innerHTML=CONFIG.dates.map(d=>`<div class="date"><div class="cal"><b>${d.day}</b><small>${d.mon}</small></div><div><h4>${d.title}</h4><p>${d.text}</p></div></div>`).join('');
+// Schedule
+document.getElementById('waGroup').href=CONFIG.whatsappGroup;
+document.getElementById('scheduleBox').innerHTML = CONFIG.schedule.length
+  ? CONFIG.schedule.map(g=>`<div class="sched-game"><h3>${g.game}</h3><div style="overflow-x:auto"><table class="sched-table">
+     <tr><th>Date &amp; Time</th><th>Match</th><th>Venue</th></tr>${g.matches.map(m=>`<tr><td>${m[0]}</td><td>${m[1]}</td><td>${m[2]}</td></tr>`).join('')}</table></div></div>`).join('')
+  : `<div class="sched-wait"><div class="big">📅</div><h3>Schedules release on 12 January 2027</h3>
+     <p class="te" style="font-size:1.15rem">షెడ్యూల్ జనవరి 12న ఈ వెబ్‌సైట్‌లో మరియు వాట్సాప్ గ్రూప్‌లో విడుదల అవుతుంది</p>
+     <p>Check back here or join our WhatsApp group to get it first.</p></div>`;
+// Contacts
+document.getElementById('contactGrid').innerHTML=CONFIG.coordinators.map(c=>`
+  <div class="person reveal"><div class="avatar">${c.en[0]}</div>
+  <div><h4 class="te">${c.name}</h4><div style="font-size:.85rem;color:#8a93a6">${c.en}</div>
+  <div class="num">📞 ${c.phone}</div>
+  <div class="acts"><a class="call" href="tel:+91${c.phone}">Call</a>
+  <a class="wa" target="_blank" href="https://wa.me/91${c.phone}?text=${encodeURIComponent('Hello, I have a query about Mandur District Level Games')}">WhatsApp</a></div></div></div>`).join('');
+document.getElementById('floatWa').href=`https://wa.me/91${CONFIG.coordinators[0].phone}?text=${encodeURIComponent('Hello, I have a query about Mandur District Level Games')}`;
+// Map
+const q=encodeURIComponent(CONFIG.mapQuery);
+document.getElementById('mapFrame').src=`https://maps.google.com/maps?q=${q}&z=15&output=embed`;
+document.getElementById('dirBtn').href=`https://www.google.com/maps/dir/?api=1&destination=${q}`;
+// Hero slideshow
+const HI=CONFIG.heroImages, slidesEl=document.getElementById('slides'), dotsEl=document.getElementById('dots');
+HI.forEach((im,i)=>{
+  slidesEl.insertAdjacentHTML('beforeend',`<div class="slide" style="background-image:url('${im.src}')"></div>`);
+  dotsEl.insertAdjacentHTML('beforeend',`<i data-i="${i}"></i>`);
+  document.getElementById('heroThumbs').insertAdjacentHTML('beforeend',`<div data-i="${i}" style="background-image:url('${im.src}')"><b>${im.caption}</b></div>`);
+});
+let cur=-1, timer;
+function show(i){
+  cur=i%HI.length;
+  document.querySelectorAll('.slide').forEach((el,k)=>el.classList.toggle('on',k===cur));
+  document.querySelectorAll('#dots i').forEach((el,k)=>el.classList.toggle('on',k===cur));
+  document.getElementById('slideCap').textContent=HI[cur].caption;
+  clearInterval(timer); timer=setInterval(()=>show(cur+1),5000);
+}
+document.querySelectorAll('[data-i]').forEach(el=>el.onclick=()=>show(+el.dataset.i));
+show(0);
+
+// Countdown
+const target=new Date(CONFIG.lastDate+":00+05:30").getTime();
+function tick(){
+  let diff=target-Date.now();
+  if(diff<=0){document.getElementById('cdLabel').textContent="🔒 Registrations are closed. Schedules release on 12 Jan 2027!";diff=0;
+    document.querySelectorAll('[data-form]').forEach(a=>{a.classList.add('closed');a.textContent='Registrations closed';});}
+  const pad=n=>String(n).padStart(2,'0');
+  d.textContent=Math.floor(diff/864e5); h.textContent=pad(Math.floor(diff/36e5)%24);
+  m.textContent=pad(Math.floor(diff/6e4)%60); s.textContent=pad(Math.floor(diff/1e3)%60);
+}
+tick(); setInterval(tick,1000);
+// Lightbox
+const lb=document.getElementById('lb');
+document.querySelectorAll('.gallery img').forEach(i=>i.onclick=()=>{lb.querySelector('img').src=i.src;lb.classList.add('on')});
+lb.onclick=()=>lb.classList.remove('on');
+// Reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

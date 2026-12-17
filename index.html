@@ -6,7 +6,7 @@
 <title>Mandur High School – District-Level Games</title>
 <meta name="description" content="District-Level Volleyball, Kabaddi and Muggula Poti (Rangoli) tournaments at Mandur High School. Register now!">
 <meta property="og:title" content="Mandur District-Level Games – Volleyball | Kabaddi | Muggula Poti (Rangoli)">
-<meta property="og:description" content="Register your team now! Volleyball ₹1000 • Kabaddi ₹1000 • Muggula Poti (Rangoli) ₹100">
+<meta property="og:description" content="Register your team now! Volleyball ₹1000 • Kabaddi ₹1000 • Muggula Poti (Rangoli) FREE">
 <meta property="og:image" content="images/aerial.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -185,6 +185,7 @@ section{padding:80px 0}
 .call{background:#fff;color:var(--navy)!important}.wa{background:#25d366}
 
 .cprize{display:flex;justify-content:space-between;background:#fff8e1;border-radius:12px;padding:10px 12px;margin-bottom:14px;text-align:center}
+.fee.free{background:var(--gold);color:var(--navy)}.fee.free small{color:var(--navy)}
 .cprize div{flex:1}.cprize b{display:block;font-size:1.05rem;color:var(--navy)}.cprize small{font-size:.72rem;color:#7a8296}
 .prize table{width:100%;margin-top:10px;border-collapse:collapse}
 .prize td{padding:8px 4px;border-top:1px solid rgba(255,255,255,.1);font-size:.95rem}
@@ -299,7 +300,7 @@ footer b{color:#fff}
     <div class="head reveal">
       <div class="te">పోటీలు</div>
       <h2>Our 3 Tournaments</h2>
-      <p>Choose your game, pay the entry fee and register your team through the form.</p>
+      <p>Choose your game and register through the form. Muggula Poti (Rangoli) is FREE to enter!</p>
     </div>
     <div class="games">
       <div class="card vb reveal">
@@ -319,7 +320,7 @@ footer b{color:#fff}
         </div>
       </div>
       <div class="card rg reveal">
-        <div class="top"><div class="fee">₹100<small>per entry</small></div>
+        <div class="top"><div class="fee free">FREE<small>no entry fee</small></div>
           <div class="icon">🎨</div><h3>Muggula Poti (Rangoli)</h3><div class="te">ముగ్గుల పోటీ</div></div>
         <div class="body">
           <div class="cprize" id="rgPrize"></div><ul id="rgRules"></ul>
@@ -352,8 +353,8 @@ footer b{color:#fff}
     <div class="steps reveal">
       <div class="step"><h4>Pick your game</h4><p>Open the form and select Volleyball, Kabaddi or Muggula Poti (Rangoli).</p></div>
       <div class="step"><h4>Fill your details</h4><p>Enter your team name, village, captain and player details.</p></div>
-      <div class="step"><h4>Pay the entry fee</h4><p>Scan the QR code in the form or pay to UPI ID <b>8790570130narakoduru@ybl</b> (VEERABABU REDDY).</p></div>
-      <div class="step"><h4>Transaction ID + screenshot</h4><p>Enter the UPI transaction ID and upload the payment screenshot (sign in with any Gmail account to upload).</p></div>
+      <div class="step"><h4>Pay the entry fee</h4><p>Volleyball &amp; Kabaddi only: scan the QR code in the form or pay to UPI ID <b>8790570130narakoduru@ybl</b> (VEERABABU REDDY). Muggula Poti is free – no payment needed.</p></div>
+      <div class="step"><h4>UTR + screenshot</h4><p>Volleyball &amp; Kabaddi: enter the 12-digit UTR number and upload the payment screenshot (sign in with any Gmail account). Muggula Poti entries submit directly.</p></div>
     </div>
 
     <div class="dates reveal" id="datesBox"></div>
@@ -434,7 +435,7 @@ const CONFIG = {
   rules: {
     volleyball: ["Entry fee: ₹1000 per team", "Registration Deadline: 10 January 2027", "Event Schedules published: 12 January 2027"],
     kabaddi:    ["Entry fee: ₹1000 per team", "Registration Deadline: 10 January 2027", "Event Schedules published: 12 January 2027"],
-    rangoli:    ["Entry fee: ₹100 per entry", "Registration Deadline: 10 January 2027", "Event Schedules published: 12 January 2027"]
+    rangoli:    ["FREE entry – no registration fee", "Registration Deadline: 10 January 2027", "Event Schedules published: 12 January 2027"]
   },
 
   // Cash prizes: [1st, 2nd, 3rd]

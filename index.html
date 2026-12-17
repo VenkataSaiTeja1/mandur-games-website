@@ -391,6 +391,7 @@ footer b{color:#fff}
       <h2>Venue – Mandur High School</h2>
     </div>
     <div class="map reveal"><iframe id="mapFrame" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mandur High School map"></iframe></div>
+    <p id="venueAddr" style="text-align:center;margin-top:18px;font-weight:600;color:var(--navy)"></p>
     <div style="text-align:center;margin-top:20px"><a class="btn btn-main" id="dirBtn" target="_blank">📍 Get Directions</a></div>
   </div>
 </section>
@@ -494,7 +495,8 @@ const CONFIG = {
   ],
 
   // Google Maps search text (or paste the exact "place" name from Google Maps)
-  mapQuery: "Mandur High School"
+  mapQuery: "5J8R+87V, Chinaparimi, Manduru, Andhra Pradesh 522313",
+  venueAddress: "Mandur High School, Chinaparimi, Manduru, Andhra Pradesh 522313"
 };
 /* ===================== END OF EDITABLE SECTION ===================== */
 
@@ -530,7 +532,8 @@ document.getElementById('contactGrid').innerHTML=CONFIG.coordinators.map(c=>`
 document.getElementById('floatWa').href=`https://wa.me/91${CONFIG.coordinators[0].phone}?text=${encodeURIComponent('Hello, I have a query about Mandur District-Level Games')}`;
 // Map
 const q=encodeURIComponent(CONFIG.mapQuery);
-document.getElementById('mapFrame').src=`https://maps.google.com/maps?q=${q}&z=15&output=embed`;
+document.getElementById('mapFrame').src=`https://maps.google.com/maps?q=${q}&z=17&output=embed`;
+document.getElementById('venueAddr').textContent='📍 '+CONFIG.venueAddress;
 document.getElementById('dirBtn').href=`https://www.google.com/maps/dir/?api=1&destination=${q}`;
 // Hero slideshow
 const HI=CONFIG.heroImages, slidesEl=document.getElementById('slides'), dotsEl=document.getElementById('dots');

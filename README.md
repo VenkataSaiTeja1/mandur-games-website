@@ -14,7 +14,7 @@ There you can change:
 
 | What | Setting |
 |---|---|
-| Last date (countdown + auto-close of buttons) | `lastDate` |
+| Registration deadline (countdown + auto-close of buttons) | `lastDate` |
 | Google Form link | `forms` |
 | Rules on each card | `rules` |
 | Prize money | `prizes` |

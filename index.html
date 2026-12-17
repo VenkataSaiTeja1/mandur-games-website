@@ -173,13 +173,16 @@ section{padding:80px 0}
 
 /* CONTACT */
 .contacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
-.person{background:#fff;border-radius:20px;padding:26px;display:flex;gap:18px;align-items:center;box-shadow:0 8px 25px rgba(11,29,58,.08)}
-.avatar{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--saffron),var(--gold));display:grid;place-items:center;color:#fff;font-size:1.6rem;font-weight:800;flex-shrink:0}
-.person h4{font-size:1.25rem;color:var(--navy)}
-.person .num{color:#5b6476;font-weight:600}
+.person{border-radius:22px;padding:26px;display:flex;gap:18px;align-items:center;box-shadow:0 12px 30px rgba(11,29,58,.18);color:#fff;background:linear-gradient(135deg,#ff7a1a,#e53935)}
+.person:nth-child(2n){background:linear-gradient(135deg,#1565c0,#00a1e4)}
+.person:nth-child(3n){background:linear-gradient(135deg,#14a44d,#0b7a3a)}
+.avatar{width:68px;height:68px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--navy);font-size:1.7rem;font-weight:800;flex-shrink:0;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.person h4{font-size:1.45rem;color:#fff;line-height:1.2}
+.person .num{color:#fff;font-weight:700;font-size:1.05rem;margin-top:2px}
+.person .role{display:inline-block;background:rgba(255,255,255,.22);padding:2px 10px;border-radius:12px;font-size:.75rem;font-weight:700;margin-bottom:4px}
 .acts{display:flex;gap:8px;margin-top:8px}
 .acts a{padding:6px 14px;border-radius:20px;font-size:.82rem;font-weight:700;color:#fff}
-.call{background:var(--navy)}.wa{background:#25d366}
+.call{background:#fff;color:var(--navy)!important}.wa{background:#25d366}
 
 .cprize{display:flex;justify-content:space-between;background:#fff8e1;border-radius:12px;padding:10px 12px;margin-bottom:14px;text-align:center}
 .cprize div{flex:1}.cprize b{display:block;font-size:1.05rem;color:var(--navy)}.cprize small{font-size:.72rem;color:#7a8296}
@@ -242,7 +245,7 @@ footer b{color:#fff}
     <span class="tag">DISTRICT-LEVEL TOURNAMENT</span>
     <h1>Mandur High School<br><em>District-Level Games</em></h1>
     <div class="te te-title">జిల్లా స్థాయి క్రీడా పోటీలు</div>
-    <p class="sub">💰 Cash Prizes Worth <b style="color:#ffc83d">₹1,30,000</b> • Registration Deadline: <b style="color:#ffc83d">10 January 2027</b><br>Volleyball 🏐 • Kabaddi 🤼 • Muggula Poti (Rangoli) 🎨<br>
+    <p class="sub">💰 <b style="color:#ffc83d">Cash Prizes Worth ₹1,30,000</b> • Registration Deadline: <b style="color:#ffc83d">10 January 2027</b><br>Volleyball 🏐 • Kabaddi 🤼 • Muggula Poti (Rangoli) 🎨<br>
       Organised by the people of Mandur village. All teams from the district are welcome!</p>
     <div class="btns">
       <a href="#register" class="btn btn-main">📝 Register Now</a>
@@ -405,7 +408,7 @@ footer b{color:#fff}
 <footer>
   <b>Mandur High School – District-Level Games</b><br>
   Organised by the people of Mandur village • Made with ❤️ for our school
-  <details style="font-size:.72rem;opacity:.7;margin-top:10px;cursor:pointer"><summary>Photo credits (Wikimedia Commons)</summary><div id="credits" style="margin-top:6px;line-height:1.7"></div></details>
+
 </footer>
 
 <a class="float-wa" id="floatWa" target="_blank" aria-label="WhatsApp">💬</a>
@@ -429,9 +432,9 @@ const CONFIG = {
 
   // Rules shown on each card (add/remove lines freely)
   rules: {
-    volleyball: ["Entry fee: ₹1000 per team", "Registration Deadline: 10 January 2027", "Schedule released: 12 January 2027"],
-    kabaddi:    ["Entry fee: ₹1000 per team", "Registration Deadline: 10 January 2027", "Schedule released: 12 January 2027"],
-    rangoli:    ["Entry fee: ₹100 per entry", "Registration Deadline: 10 January 2027", "Schedule released: 12 January 2027"]
+    volleyball: ["Entry fee: ₹1000 per team", "Registration Deadline: 10 January 2027", "Event Schedules published: 12 January 2027"],
+    kabaddi:    ["Entry fee: ₹1000 per team", "Registration Deadline: 10 January 2027", "Event Schedules published: 12 January 2027"],
+    rangoli:    ["Entry fee: ₹100 per entry", "Registration Deadline: 10 January 2027", "Event Schedules published: 12 January 2027"]
   },
 
   // Cash prizes: [1st, 2nd, 3rd]
@@ -444,7 +447,7 @@ const CONFIG = {
   // Important dates
   dates: [
     {day:"10", mon:"JAN 2027", title:"Registration Deadline", text:"10 January 2027 – registrations close for all 3 games"},
-    {day:"12", mon:"JAN 2027", title:"Schedules released", text:"On this website & in our WhatsApp group"}
+    {day:"12", mon:"JAN 2027", title:"Event Schedules", text:"Will be published on 12 January 2027 (Website & WhatsApp Groups)"}
   ],
 
   // WhatsApp group invite link
@@ -519,13 +522,13 @@ document.getElementById('waGroup').href=CONFIG.whatsappGroup;
 document.getElementById('scheduleBox').innerHTML = CONFIG.schedule.length
   ? CONFIG.schedule.map(g=>`<div class="sched-game"><h3>${g.game}</h3><div style="overflow-x:auto"><table class="sched-table">
      <tr><th>Date &amp; Time</th><th>Match</th><th>Venue</th></tr>${g.matches.map(m=>`<tr><td>${m[0]}</td><td>${m[1]}</td><td>${m[2]}</td></tr>`).join('')}</table></div></div>`).join('')
-  : `<div class="sched-wait"><div class="cal-big"><small>JAN 2027</small><b>12</b></div><h3>Schedules release on 12 January 2027</h3>
+  : `<div class="sched-wait"><div class="cal-big"><small>JAN 2027</small><b>12</b></div><h3>Event Schedules will be published on 12 January 2027 (Website & WhatsApp Groups)</h3>
      <p class="te" style="font-size:1.15rem">షెడ్యూల్ జనవరి 12న ఈ వెబ్‌సైట్‌లో మరియు వాట్సాప్ గ్రూప్‌లో విడుదల అవుతుంది</p>
      <p>Check back here or join our WhatsApp group to get it first.</p></div>`;
 // Contacts
 document.getElementById('contactGrid').innerHTML=CONFIG.coordinators.map(c=>`
   <div class="person reveal"><div class="avatar">${c.en[0]}</div>
-  <div><h4 class="te">${c.name}</h4><div style="font-size:.85rem;color:#8a93a6">${c.en}</div>
+  <div><span class="role">Coordinator</span><h4 class="te">${c.name}</h4><div style="font-size:.9rem;opacity:.9;font-weight:600">${c.en}</div>
   <div class="num">📞 ${c.phone}</div>
   <div class="acts"><a class="call" href="tel:+91${c.phone}">Call</a>
   <a class="wa" target="_blank" href="https://wa.me/91${c.phone}?text=${encodeURIComponent('Hello, I have a query about Mandur District-Level Games')}">WhatsApp</a></div></div></div>`).join('');
@@ -576,21 +579,16 @@ mqEl.addEventListener('touchend',()=>setTimeout(()=>mqEl.classList.remove('pause
 mqEl.addEventListener('click',e=>{const c=e.target.closest('.mq-card');if(!c)return;
   document.getElementById('lb2img').src=imgUrl(c.dataset.f,1280);
   document.getElementById('lb2t').textContent=GN[c.dataset.g];
-  document.getElementById('lb2c').textContent='Photo: '+c.dataset.c+' (Wikimedia Commons)';
+  document.getElementById('lb2c').textContent='Registration Deadline: 10 January 2027';
   const go=document.getElementById('lb2go');go.textContent=(c.dataset.g==='rg'?'Register for Muggula Poti (Rangoli)':'Register '+GN[c.dataset.g].slice(2)+' team')+' →';
   go.href=CONFIG.forms[{vb:'volleyball',kb:'kabaddi',rg:'rangoli'}[c.dataset.g]];go.target='_blank';
   lb2.classList.add('on');mqEl.classList.add('paused')});
 lb2.onclick=()=>{lb2.classList.remove('on');mqEl.classList.remove('paused')};
-// Photo credits
-document.getElementById('credits').innerHTML=[...CONFIG.gallery.map(p=>({n:p.file.split('/').pop(),by:p.by,lic:p.lic})),
-  {n:'A_scene_of_Volleyball_play_in_Ervadi_village..JPG',by:'Thamizhpparithi Maari',lic:'CC BY-SA 3.0'},{n:'Hadu_Gudu_game.jpg',by:'Moniruj',lic:'CC0'}]
-  .map(c=>`<a href="https://commons.wikimedia.org/wiki/File:${c.n}" target="_blank" rel="noopener">${decodeURIComponent(c.n).replace(/_/g,' ').replace(/\.(jpe?g)$/i,'')}</a> – ${c.by} (${c.lic})`).join(' • ');
-
 // Countdown
 const target=new Date(CONFIG.lastDate+":00+05:30").getTime();
 function tick(){
   let diff=target-Date.now();
-  if(diff<=0){document.getElementById('cdLabel').textContent="🔒 Registrations are closed. Schedules release on 12 January 2027!";diff=0;
+  if(diff<=0){document.getElementById('cdLabel').textContent="🔒 Registrations are closed. Event Schedules will be published on 12 January 2027 (Website & WhatsApp Groups).";diff=0;
     document.querySelectorAll('[data-form]').forEach(a=>{a.classList.add('closed');a.textContent='Registrations closed';});}
   const pad=n=>String(n).padStart(2,'0');
   d.textContent=Math.floor(diff/864e5); h.textContent=pad(Math.floor(diff/36e5)%24);

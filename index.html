@@ -246,7 +246,7 @@ footer b{color:#fff}
     <span class="tag">STATE-LEVEL TOURNAMENT</span>
     <h1>Manduru High School<br><em>State-Level Games</em></h1>
     <div class="te te-title">రాష్ట్ర స్థాయి క్రీడా పోటీలు</div>
-    <p class="sub">💰 <b style="color:#ffc83d">Cash Prizes Worth ₹1,30,000</b> • Registration Deadline: <b style="color:#ffc83d">10 January 2027</b><br>Volleyball 🏐 • Kabaddi 🤼 • Muggula Poti (Rangoli) 🎨<br>
+    <p class="sub">🏟️ <b style="color:#ffc83d">Games on 14, 15 &amp; 16 January 2027</b> at Manduru High School<br>💰 <b style="color:#ffc83d">Cash Prizes Worth ₹1,30,000</b> • Registration Deadline: <b style="color:#ffc83d">10 January 2027</b><br>Volleyball 🏐 • Kabaddi 🤼 • Muggula Poti (Rangoli) 🎨<br>
       Organised by the people of Manduru village. All teams from across the state are welcome!</p>
     <div class="btns">
       <a href="#register" class="btn btn-main">📝 Register Now</a>
@@ -433,9 +433,9 @@ const CONFIG = {
 
   // Rules shown on each card (add/remove lines freely)
   rules: {
-    volleyball: ["Entry fee: ₹1000 per team", "Registration Deadline: 10 January 2027", "Event Schedules published: 12 January 2027"],
-    kabaddi:    ["Entry fee: ₹1000 per team", "Registration Deadline: 10 January 2027", "Event Schedules published: 12 January 2027"],
-    rangoli:    ["FREE entry – no registration fee", "Registration Deadline: 10 January 2027", "Event Schedules published: 12 January 2027"]
+    volleyball: ["Entry fee: ₹1000 per team", "Registration Deadline: 10 January 2027", "Event Schedules published: 12 January 2027", "Games played: 14, 15 & 16 January 2027"],
+    kabaddi:    ["Entry fee: ₹1000 per team", "Registration Deadline: 10 January 2027", "Event Schedules published: 12 January 2027", "Games played: 14, 15 & 16 January 2027"],
+    rangoli:    ["FREE entry – no registration fee", "Registration Deadline: 10 January 2027", "Event Schedules published: 12 January 2027", "Games played: 14, 15 & 16 January 2027"]
   },
 
   // Cash prizes: [1st, 2nd, 3rd]
@@ -448,7 +448,8 @@ const CONFIG = {
   // Important dates
   dates: [
     {day:"10", mon:"JAN 2027", title:"Registration Deadline", text:"10 January 2027 – registrations close for all 3 games"},
-    {day:"12", mon:"JAN 2027", title:"Event Schedules", text:"Will be published on 12 January 2027 (Website & WhatsApp Groups)"}
+    {day:"12", mon:"JAN 2027", title:"Event Schedules", text:"Will be published on 12 January 2027 (Website & WhatsApp Groups)"},
+    {day:"14–16", mon:"JAN 2027", title:"Games Days", text:"14, 15 & 16 January 2027 – all matches at Manduru High School"}
   ],
 
   // WhatsApp group invite link
@@ -523,7 +524,7 @@ document.getElementById('waGroup').href=CONFIG.whatsappGroup;
 document.getElementById('scheduleBox').innerHTML = CONFIG.schedule.length
   ? CONFIG.schedule.map(g=>`<div class="sched-game"><h3>${g.game}</h3><div style="overflow-x:auto"><table class="sched-table">
      <tr><th>Date &amp; Time</th><th>Match</th><th>Venue</th></tr>${g.matches.map(m=>`<tr><td>${m[0]}</td><td>${m[1]}</td><td>${m[2]}</td></tr>`).join('')}</table></div></div>`).join('')
-  : `<div class="sched-wait"><div class="cal-big"><small>JAN 2027</small><b>12</b></div><h3>Event Schedules will be published on 12 January 2027 (Website & WhatsApp Groups)</h3>
+  : `<div class="sched-wait"><div class="cal-big"><small>JAN 2027</small><b>12</b></div><h3>Event Schedules will be published on 12 January 2027 (Website & WhatsApp Groups)</h3><p style="margin-top:8px;font-weight:700">🏟️ Games will be played on 14, 15 &amp; 16 January 2027</p>
      <p class="te" style="font-size:1.15rem">షెడ్యూల్ జనవరి 12న ఈ వెబ్‌సైట్‌లో మరియు వాట్సాప్ గ్రూప్‌లో విడుదల అవుతుంది</p>
      <p>Check back here or join our WhatsApp group to get it first.</p></div>`;
 // Contacts
@@ -580,7 +581,7 @@ mqEl.addEventListener('touchend',()=>setTimeout(()=>mqEl.classList.remove('pause
 mqEl.addEventListener('click',e=>{const c=e.target.closest('.mq-card');if(!c)return;
   document.getElementById('lb2img').src=imgUrl(c.dataset.f,1280);
   document.getElementById('lb2t').textContent=GN[c.dataset.g];
-  document.getElementById('lb2c').textContent='Registration Deadline: 10 January 2027';
+  document.getElementById('lb2c').textContent='Games on 14, 15 & 16 January 2027 • Registration Deadline: 10 January 2027';
   const go=document.getElementById('lb2go');go.textContent=(c.dataset.g==='rg'?'Register for Muggula Poti (Rangoli)':'Register '+GN[c.dataset.g].slice(2)+' team')+' →';
   go.href=CONFIG.forms[{vb:'volleyball',kb:'kabaddi',rg:'rangoli'}[c.dataset.g]];go.target='_blank';
   lb2.classList.add('on');mqEl.classList.add('paused')});

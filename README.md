@@ -1,6 +1,6 @@
-# Mandur High School – District Level Games
+# Mandur High School – State Level Games
 
-Website for the district level Volleyball, Kabaddi and Muggula Poti (Rangoli) tournaments at Mandur High School.
+Website for the state level Volleyball, Kabaddi and Muggula Poti (Rangoli) tournaments at Mandur High School.
 
 ## How to update the website
 

@@ -495,7 +495,7 @@ const CONFIG = {
   // Coordinators
   coordinators: [
     {name:"వీరబాబు రెడ్డి", en:"Veerababu Reddy", phone:"8790570130"},
-    {name:"వినోద్ గోగిశెట్టి", en:"Vinod Gogisetti", phone:"9502940837"}
+    {name:"వినోద్ గోగిశెట్టి", en:"Vinod Gogisetti", phone:"9502940837", whatsapp:"9492450837"}
   ],
 
   // Google Maps search text (or paste the exact "place" name from Google Maps)
@@ -530,9 +530,9 @@ document.getElementById('scheduleBox').innerHTML = CONFIG.schedule.length
 document.getElementById('contactGrid').innerHTML=CONFIG.coordinators.map(c=>`
   <div class="person reveal"><div class="avatar">${c.en[0]}</div>
   <div><span class="role">Coordinator</span><h4 class="te">${c.name}</h4><div style="font-size:.9rem;opacity:.9;font-weight:600">${c.en}</div>
-  <div class="num">📞 ${c.phone}</div>
+  <div class="num">📞 ${c.phone}</div>${c.whatsapp?`<div class="num">💬 WhatsApp: ${c.whatsapp}</div>`:''}
   <div class="acts"><a class="call" href="tel:+91${c.phone}">Call</a>
-  <a class="wa" target="_blank" href="https://wa.me/91${c.phone}?text=${encodeURIComponent('Hello, I have a query about Manduru State-Level Games')}">WhatsApp</a></div></div></div>`).join('');
+  <a class="wa" target="_blank" href="https://wa.me/91${c.whatsapp||c.phone}?text=${encodeURIComponent('Hello, I have a query about Manduru State-Level Games')}">WhatsApp</a></div></div></div>`).join('');
 document.getElementById('floatWa').href=`https://wa.me/91${CONFIG.coordinators[0].phone}?text=${encodeURIComponent('Hello, I have a query about Manduru State-Level Games')}`;
 // Map
 const q=encodeURIComponent(CONFIG.mapQuery);
